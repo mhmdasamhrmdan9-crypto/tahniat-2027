@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>تهنئة 2027</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow-x: hidden;
+      font-family: Tahoma, "Segoe UI", sans-serif;
+      color: #f8fafc;
+      background:
+        radial-gradient(ellipse at 15% 20%, rgba(234, 179, 8, 0.13), transparent 35%),
+        radial-gradient(ellipse at 85% 80%, rgba(99, 102, 241, 0.18), transparent 40%),
+        linear-gradient(145deg, #0b1020, #111b32 55%, #101528);
+    }
+
+    .card {
+      position: relative;
+      isolation: isolate;
+      width: min(100%, 540px);
+      padding: clamp(32px, 7vw, 52px) clamp(24px, 6vw, 44px);
+      overflow: hidden;
+      text-align: center;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 28px;
+      background: linear-gradient(155deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.96));
+      box-shadow:
+        0 24px 80px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 0 45px rgba(234, 179, 8, 0.08);
+      animation: appear 700ms ease-out both;
+    }
+
+    .card::before,
+    .card::after {
+      position: absolute;
+      z-index: -1;
+      color: rgba(250, 204, 21, 0.22);
+      font-size: 2rem;
+      content: "✦";
+    }
+
+    .card::before {
+      top: 24px;
+      right: 26px;
+    }
+
+    .card::after {
+      bottom: 24px;
+      left: 26px;
+      font-size: 1.4rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #fde68a;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .year {
+      margin: 0;
+      color: #facc15;
+      font-size: clamp(3.5rem, 16vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1;
+      text-shadow: 0 0 32px rgba(250, 204, 21, 0.25);
+    }
+
+    .divider {
+      width: 72px;
+      height: 3px;
+      margin: 22px auto;
+      border-radius: 99px;
+      background: linear-gradient(90deg, transparent, #facc15, transparent);
+    }
+
+    .recipient {
+      margin: 0 0 16px;
+      color: #fff;
+      font-size: clamp(1.25rem, 5vw, 1.6rem);
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .msg {
+      max-width: 390px;
+      margin: 0 auto 28px;
+      color: #cbd5e1;
+      font-size: 1rem;
+      line-height: 2;
+    }
+
+    .sign {
+      padding-top: 18px;
+      border-top: 1px solid rgba(250, 204, 21, 0.22);
+      color: #fde047;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.8;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">بداية جديدة وأمنيات أجمل</p>
+    <h1 class="year">2027</h1>
+    <div class="divider" aria-hidden="true"></div>
+
+    <p class="recipient" id="recipient" aria-live="polite">
+      كل عام وأنتم بخير
+    </p>
+
+    <p class="msg">
+      أتمنى لكم عامًا مليئًا بالخير والنجاح والراحة،
+      وأن تتحقق فيه كل أهدافكم وطموحاتكم.
+    </p>
+
+    <footer class="sign">يهنئكم: الباشمهندس محمد أسامة</footer>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const rawName = (params.get("to") || "").trim();
+
+    if (rawName) {
+      const safeName = rawName.slice(0, 50);
+      document.getElementById("recipient").textContent =
+        `كل عام وأنت بخير يا ${safeName}`;
+      document.title = `تهنئة 2027 لـ ${safeName}`;
+    }
+  </script>
+</body>
+</html>
