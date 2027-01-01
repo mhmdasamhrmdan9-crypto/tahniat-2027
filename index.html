@@ -43,6 +43,55 @@
       pointer-events: none;
     }
 
+    /* شاشة الإنترو */
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at center, rgba(12, 38, 36, 0.96), rgba(5, 13, 18, 0.99));
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    .intro.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-box {
+      text-align: center;
+      padding: 24px;
+      animation: introPop 0.9s ease both;
+    }
+
+    @keyframes introPop {
+      from { opacity: 0; transform: scale(0.92); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .intro-year {
+      font-size: clamp(4.2rem, 15vw, 7.2rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 4px;
+      background: linear-gradient(110deg, #a77406 0%, #fff0a8 30%, #f5c431 55%, #ffffff 70%, #c68b0a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 8px 30px rgba(245, 196, 49, 0.35));
+      margin-bottom: 12px;
+    }
+
+    .intro-sub {
+      color: var(--gold-light);
+      font-size: clamp(1.1rem, 3vw, 1.45rem);
+      font-weight: 700;
+      opacity: 0.92;
+    }
+
+    /* الكارت الرئيسي */
     .frame-wrap {
       position: relative;
       z-index: 1;
@@ -51,44 +100,32 @@
       border-radius: 32px;
       background: linear-gradient(135deg, rgba(255, 240, 168, 0.75), rgba(245, 196, 49, 0.15), rgba(52, 211, 153, 0.55), rgba(245, 196, 49, 0.8));
       box-shadow: 0 28px 90px rgba(0, 0, 0, 0.65), 0 0 60px rgba(245, 196, 49, 0.14);
-      animation: enterCard 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+      opacity: 0;
+      transform: translateY(24px) scale(0.97);
+      transition: opacity 0.7s ease, transform 0.7s ease;
     }
 
-    @keyframes enterCard {
-      from { opacity: 0; transform: translateY(28px) scale(0.96); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
+    .frame-wrap.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
 
     .card {
-      background: rgba(8, 20, 22, 0.84);
+      background: rgba(8, 20, 22, 0.86);
       backdrop-filter: blur(18px);
       border-radius: 30px;
       padding: 44px 30px 40px;
       text-align: center;
     }
 
-    .top-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 18px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--gold-light);
-      background: rgba(245, 196, 49, 0.12);
-      border: 1px solid rgba(245, 196, 49, 0.35);
-      margin-bottom: 18px;
-    }
-
     .avatar-wrap {
-      width: 124px;
-      height: 124px;
-      margin: 0 auto 16px;
+      width: 136px;
+      height: 136px;
+      margin: 0 auto 22px;
       padding: 3px;
       border-radius: 50%;
       background: linear-gradient(135deg, #fff0a8, #f5c431, #34d399);
-      box-shadow: 0 0 28px rgba(245, 196, 49, 0.32);
+      box-shadow: 0 0 32px rgba(245, 196, 49, 0.35);
     }
 
     .avatar {
@@ -101,8 +138,45 @@
       background: #0b1c1d;
     }
 
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 38px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-family: "Cairo", sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #061314;
+      background: linear-gradient(135deg, #ffe27a, #e29e12);
+      box-shadow: 0 10px 28px rgba(245, 196, 49, 0.32);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 34px rgba(245, 196, 49, 0.45);
+    }
+
+    .letter {
+      display: none;
+      margin-top: 22px;
+      animation: revealLetter 0.65s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+    }
+
+    .letter.open {
+      display: block;
+    }
+
+    @keyframes revealLetter {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
     .year {
-      font-size: clamp(3.6rem, 11vw, 5.8rem);
+      font-size: clamp(3.3rem, 10vw, 5rem);
       font-weight: 900;
       line-height: 1;
       letter-spacing: 3px;
@@ -112,45 +186,36 @@
       background-clip: text;
       color: transparent;
       animation: shimmer 4.2s linear infinite;
-      filter: drop-shadow(0 6px 24px rgba(245, 196, 49, 0.25));
-      margin: 4px 0 12px;
+      margin-bottom: 10px;
     }
 
     @keyframes shimmer {
       to { background-position: 240% center; }
     }
 
-    .to-name {
-      min-height: 2.2rem;
-      font-size: clamp(1.3rem, 3.6vw, 1.75rem);
-      font-weight: 800;
-      color: var(--gold-light);
-      margin-bottom: 6px;
-    }
-
     h1 {
-      font-size: clamp(1.6rem, 4.2vw, 2.3rem);
+      font-size: clamp(1.55rem, 4vw, 2.2rem);
       font-weight: 900;
       margin-bottom: 12px;
     }
 
     .msg {
       max-width: 520px;
-      margin: 0 auto 24px;
+      margin: 0 auto 22px;
       color: var(--muted);
-      font-size: clamp(1.02rem, 2.5vw, 1.18rem);
+      font-size: clamp(1rem, 2.5vw, 1.16rem);
       line-height: 1.95;
     }
 
     .line {
       width: 140px;
       height: 2px;
-      margin: 0 auto 16px;
+      margin: 0 auto 14px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
     }
 
     .signer {
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       font-weight: 800;
       color: var(--gold);
     }
@@ -159,9 +224,17 @@
 <body>
   <canvas id="sky"></canvas>
 
-  <div class="frame-wrap">
+  <!-- إنترو البداية -->
+  <div class="intro" id="intro">
+    <div class="intro-box">
+      <div class="intro-year">2027</div>
+      <div class="intro-sub">جاري فتح التهنئة...</div>
+    </div>
+  </div>
+
+  <!-- الواجهة: صورة + زر افتح -> رسالة التهنئة -->
+  <div class="frame-wrap" id="frameWrap">
     <main class="card">
-      <div class="top-pill">✨ بداية جديدة وأمنيات أجمل</div>
       <div class="avatar-wrap" id="avatarWrap">
         <img
           class="avatar"
@@ -170,25 +243,39 @@
           onerror="document.getElementById('avatarWrap').style.display='none';"
         />
       </div>
-      <div class="year">2027</div>
-      <div class="to-name" id="toName"></div>
-      <h1>كل عام وأنتم بخير</h1>
-      <p class="msg">
-        أتمنى لكم عامًا مليئًا بالخير والنجاح والراحة، وأن تتحقق فيه كل أهدافكم وطموحاتكم بخطوات ثابتة وتوفيق دائم.
-      </p>
-      <div class="line"></div>
-      <div class="signer">يهنئكم: الباشمهندس محمد أسامة</div>
+
+      <button class="open-btn" id="openBtn" type="button">افتح</button>
+
+      <section class="letter" id="letter">
+        <div class="year">2027</div>
+        <h1>كل عام وأنتم بخير</h1>
+        <p class="msg">
+          أتمنى لكم عامًا مليئًا بالخير والنجاح والراحة، وأن تتحقق فيه كل أهدافكم وطموحاتكم بخطوات ثابتة وتوفيق دائم.
+        </p>
+        <div class="line"></div>
+        <div class="signer">يهنئكم: الباشمهندس محمد أسامة</div>
+      </section>
     </main>
   </div>
 
   <script>
-    const params = new URLSearchParams(window.location.search);
-    const rawTo = (params.get("to") || "").trim();
-    if (rawTo) {
-      document.getElementById("toName").textContent = `إلى ${rawTo} 💛`;
-      document.title = `تهنئة 2027 إلى ${rawTo} | الباشمهندس محمد أسامة`;
-    }
+    // إظهار الكارت بعد الإنترو
+    setTimeout(() => {
+      document.getElementById("intro").classList.add("hide");
+      document.getElementById("frameWrap").classList.add("show");
+    }, 1800);
 
+    // فتح رسالة التهنئة عند الضغط على زر "افتح"
+    const openBtn = document.getElementById("openBtn");
+    const letter = document.getElementById("letter");
+
+    openBtn.addEventListener("click", () => {
+      openBtn.style.display = "none";
+      letter.classList.add("open");
+      burst(window.innerWidth * 0.5, window.innerHeight * 0.35, 65);
+    });
+
+    // ألعاب نارية ونجوم تلقائية
     const canvas = document.getElementById("sky");
     const ctx = canvas.getContext("2d");
     let stars = [];
