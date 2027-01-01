@@ -13,7 +13,6 @@
       --bg-emerald: #0c2624;
       --gold: #f5c431;
       --gold-light: #fff0a8;
-      --mint: #34d399;
       --text: #f5f9f8;
       --muted: #bfd2ce;
     }
@@ -31,7 +30,7 @@
       display: grid;
       place-items: center;
       padding: 24px;
-      overflow-x: hidden;
+      overflow: hidden;
       position: relative;
     }
 
@@ -47,7 +46,7 @@
     .frame-wrap {
       position: relative;
       z-index: 1;
-      width: min(680px, 100%);
+      width: min(640px, 100%);
       padding: 2px;
       border-radius: 32px;
       background: linear-gradient(135deg, rgba(255, 240, 168, 0.75), rgba(245, 196, 49, 0.15), rgba(52, 211, 153, 0.55), rgba(245, 196, 49, 0.8));
@@ -56,7 +55,7 @@
     }
 
     @keyframes enterCard {
-      from { opacity: 0; transform: translateY(32px) scale(0.96); }
+      from { opacity: 0; transform: translateY(28px) scale(0.96); }
       to   { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -64,7 +63,7 @@
       background: rgba(8, 20, 22, 0.84);
       backdrop-filter: blur(18px);
       border-radius: 30px;
-      padding: 42px 28px 34px;
+      padding: 44px 30px 40px;
       text-align: center;
     }
 
@@ -79,11 +78,31 @@
       color: var(--gold-light);
       background: rgba(245, 196, 49, 0.12);
       border: 1px solid rgba(245, 196, 49, 0.35);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+    }
+
+    .avatar-wrap {
+      width: 124px;
+      height: 124px;
+      margin: 0 auto 16px;
+      padding: 3px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff0a8, #f5c431, #34d399);
+      box-shadow: 0 0 28px rgba(245, 196, 49, 0.32);
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      background: #0b1c1d;
     }
 
     .year {
-      font-size: clamp(3.8rem, 12vw, 6.2rem);
+      font-size: clamp(3.6rem, 11vw, 5.8rem);
       font-weight: 900;
       line-height: 1;
       letter-spacing: 3px;
@@ -94,7 +113,7 @@
       color: transparent;
       animation: shimmer 4.2s linear infinite;
       filter: drop-shadow(0 6px 24px rgba(245, 196, 49, 0.25));
-      margin: 8px 0 12px;
+      margin: 4px 0 12px;
     }
 
     @keyframes shimmer {
@@ -102,15 +121,15 @@
     }
 
     .to-name {
-      min-height: 2.3rem;
-      font-size: clamp(1.3rem, 3.6vw, 1.8rem);
+      min-height: 2.2rem;
+      font-size: clamp(1.3rem, 3.6vw, 1.75rem);
       font-weight: 800;
       color: var(--gold-light);
       margin-bottom: 6px;
     }
 
     h1 {
-      font-size: clamp(1.55rem, 4.2vw, 2.25rem);
+      font-size: clamp(1.6rem, 4.2vw, 2.3rem);
       font-weight: 900;
       margin-bottom: 12px;
     }
@@ -119,8 +138,8 @@
       max-width: 520px;
       margin: 0 auto 24px;
       color: var(--muted);
-      font-size: clamp(1rem, 2.5vw, 1.15rem);
-      line-height: 1.9;
+      font-size: clamp(1.02rem, 2.5vw, 1.18rem);
+      line-height: 1.95;
     }
 
     .line {
@@ -131,71 +150,9 @@
     }
 
     .signer {
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       font-weight: 800;
       color: var(--gold);
-      margin-bottom: 24px;
-    }
-
-    .name-box {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .name-input {
-      width: min(260px, 100%);
-      padding: 10px 14px;
-      border-radius: 13px;
-      border: 1px solid rgba(245, 196, 49, 0.35);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.95rem;
-      outline: none;
-    }
-
-    .name-input::placeholder { color: #9ab2ad; }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-    }
-
-    .btn {
-      border: 1px solid rgba(245, 196, 49, 0.42);
-      background: rgba(245, 196, 49, 0.14);
-      color: var(--gold-light);
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.94rem;
-      padding: 10px 16px;
-      border-radius: 13px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      background: rgba(245, 196, 49, 0.25);
-    }
-
-    .btn.gold {
-      background: linear-gradient(135deg, #ffe27a, #e29e12);
-      color: #071314;
-      border-color: transparent;
-    }
-
-    .status {
-      margin-top: 14px;
-      min-height: 1.4rem;
-      font-size: 0.9rem;
-      color: var(--mint);
     }
   </style>
 </head>
@@ -204,7 +161,15 @@
 
   <div class="frame-wrap">
     <main class="card">
-      <div class="top-pill">✨ عام جديد • طموح أكبر</div>
+      <div class="top-pill">✨ بداية جديدة وأمنيات أجمل</div>
+      <div class="avatar-wrap" id="avatarWrap">
+        <img
+          class="avatar"
+          src="me.jpg"
+          alt="الباشمهندس محمد أسامة"
+          onerror="document.getElementById('avatarWrap').style.display='none';"
+        />
+      </div>
       <div class="year">2027</div>
       <div class="to-name" id="toName"></div>
       <h1>كل عام وأنتم بخير</h1>
@@ -213,89 +178,17 @@
       </p>
       <div class="line"></div>
       <div class="signer">يهنئكم: الباشمهندس محمد أسامة</div>
-
-      <div class="name-box">
-        <input class="name-input" id="nameInput" type="text" maxlength="40" placeholder="اكتب اسم الشخص لتخصيص الرابط..." />
-        <button class="btn" id="applyNameBtn" type="button">تخصيص الاسم</button>
-      </div>
-
-      <div class="actions">
-        <button class="btn gold" id="copyBtn" type="button">نسخ الرابط</button>
-        <a class="btn" id="waBtn" target="_blank" rel="noopener">مشاركة واتساب</a>
-        <button class="btn" id="boomBtn" type="button">🎆 ألعاب نارية + صوت</button>
-      </div>
-
-      <div class="status" id="status"></div>
     </main>
   </div>
 
   <script>
     const params = new URLSearchParams(window.location.search);
-    const toNameEl = document.getElementById("toName");
-    const nameInput = document.getElementById("nameInput");
-    const waBtn = document.getElementById("waBtn");
-    const statusEl = document.getElementById("status");
-
-    function updateRecipient(name) {
-      const clean = (name || "").trim();
-      if (clean) {
-        toNameEl.textContent = `إلى ${clean} 💛`;
-        document.title = `تهنئة 2027 إلى ${clean} | الباشمهندس محمد أسامة`;
-      } else {
-        toNameEl.textContent = "";
-        document.title = "تهنئة 2027 | الباشمهندس محمد أسامة";
-      }
-      const shareText = clean
-        ? `كل عام وأنت بخير يا ${clean} ✨ تهنئة 2027 من الباشمهندس محمد أسامة:`
-        : `كل عام وأنتم بخير ✨ تهنئة 2027 من الباشمهندس محمد أسامة:`;
-      waBtn.href = `https://wa.me/?text=${encodeURIComponent(shareText + " " + window.location.href)}`;
+    const rawTo = (params.get("to") || "").trim();
+    if (rawTo) {
+      document.getElementById("toName").textContent = `إلى ${rawTo} 💛`;
+      document.title = `تهنئة 2027 إلى ${rawTo} | الباشمهندس محمد أسامة`;
     }
 
-    const initialName = params.get("to") || "";
-    nameInput.value = initialName;
-    updateRecipient(initialName);
-
-    document.getElementById("applyNameBtn").addEventListener("click", () => {
-      const clean = nameInput.value.trim();
-      const url = new URL(window.location.href);
-      if (clean) url.searchParams.set("to", clean);
-      else url.searchParams.delete("to");
-      history.replaceState({}, "", url.toString());
-      updateRecipient(clean);
-      statusEl.textContent = clean ? `تم تخصيص الرابط باسم "${clean}" ✅` : "تم إزالة الاسم المخصص.";
-    });
-
-    document.getElementById("copyBtn").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        statusEl.textContent = "تم نسخ الرابط بنجاح ✅";
-      } catch {
-        statusEl.textContent = "انسخ الرابط من شريط العنوان بالأعلى.";
-      }
-    });
-
-    // صوت احتفالي خفيف بدون ملفات خارجية
-    let audioCtx;
-    function playChime() {
-      try {
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        const now = audioCtx.currentTime;
-        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(freq, now + idx * 0.07);
-          gain.gain.setValueAtTime(0.001, now + idx * 0.07);
-          gain.gain.exponentialRampToValueAtTime(0.06, now + idx * 0.07 + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.07 + 0.45);
-          osc.connect(gain).connect(audioCtx.destination);
-          osc.start(now + idx * 0.07);
-          osc.stop(now + idx * 0.07 + 0.48);
-        });
-      } catch {}
-    }
-
-    // سماء + نجوم + ألعاب نارية بذيل ضوئي
     const canvas = document.getElementById("sky");
     const ctx = canvas.getContext("2d");
     let stars = [];
@@ -305,7 +198,7 @@
     function resize() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      stars = Array.from({ length: 70 }, () => ({
+      stars = Array.from({ length: 75 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
         r: 0.6 + Math.random() * 1.6,
@@ -315,7 +208,7 @@
     window.addEventListener("resize", resize);
     resize();
 
-    function burst(x, y, count = 48) {
+    function burst(x, y, count = 46) {
       const baseColor = colors[Math.floor(Math.random() * colors.length)];
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
@@ -340,19 +233,9 @@
       );
     }
 
-    document.getElementById("boomBtn").addEventListener("click", () => {
-      playChime();
-      autoLaunch();
-      setTimeout(autoLaunch, 240);
-      setTimeout(autoLaunch, 480);
-    });
-
-    document.querySelector(".frame-wrap").addEventListener("click", (e) => {
-      if (!e.target.closest("button, a, input")) burst(e.clientX, e.clientY, 28);
-    });
-
     autoLaunch();
-    setInterval(autoLaunch, 1900);
+    setTimeout(autoLaunch, 500);
+    setInterval(autoLaunch, 1800);
 
     function render(t) {
       ctx.globalCompositeOperation = "source-over";
